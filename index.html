@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Farewell Card for Mam — Kiran</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#4b326d;
+      --glass: rgba(255,255,255,0.06);
+      --accent:#ffd166;
+      --soft:#f8f3ef;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:'Nunito',system-ui;color:var(--soft);background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+
+    .sky{position:fixed;inset:0;pointer-events:none;opacity:0.35}
+    .star{position:absolute;width:2px;height:2px;background:rgba(255,255,255,0.85);border-radius:50%;filter:blur(0.2px)}
+
+    .card-wrap{width:min(980px,94vw);padding:28px;border-radius:22px;background:rgba(255,255,255,0.04);backdrop-filter:blur(8px);display:flex;gap:26px;box-shadow:0 12px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.08)}
+
+    .left{width:320px;background:rgba(255,255,255,0.04);border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:14px}
+    .photo{width:180px;height:180px;border-radius:14px;overflow:hidden;border:2px dashed rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center}
+    .photo img{width:100%;height:100%;object-fit:cover}
+
+    .caption{font-family:'Playfair Display',serif;font-weight:700;color:var(--accent);font-size:18px}
+    .sub{text-align:center;font-size:13px;color:rgba(255,255,255,0.6)}
+
+    .content{flex:1;padding:18px;border-radius:14px;background:rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:14px}
+    .title h1{margin:0;padding:0;font-family:'Playfair Display',serif}
+
+    .meta{font-size:13px;margin-left:auto;color:rgba(255,255,255,0.55)}
+    .message{padding:16px;border-radius:10px;line-height:1.6;color:rgba(255,255,255,0.95);font-size:15px}
+    .message p{margin:0 0 12px}
+
+    .signature{margin-top:12px;display:flex;justify-content:space-between}
+    .by{font-weight:700;color:var(--accent);font-family:'Playfair Display',serif}
+
+    .controls{display:flex;gap:10px}
+    .btn{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);cursor:pointer;color:var(--soft);font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ffb86b);color:#111}
+
+    @media(max-width:820px){
+      .card-wrap{flex-direction:column;padding:18px}
+      .left{width:100%;flex-direction:row;justify-content:center}
+      .photo{width:120px;height:120px}
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+
+  <main class="card-wrap" role="article">
+    <aside class="left">
+      <div class="photo" id="imageSlot">
+        <img src="./image.png" alt="Mam photo" />
+      </div>
+
+      <div style="text-align:center">
+        <div class="caption">With warm gratitude</div>
+        <div class="sub">A special card made by Kiran Kumar</div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="title">
+        <h1>Dear Mam,</h1>
+        <div class="meta">A heartfelt farewell</div>
+      </div>
+
+      <article class="message" id="messageBox">
+        <p>It feels a little unreal to say goodbye. You have been more than just a trainer — you have been a guide, a motivator, a best friend and the brightest star in our DevOps journey. ✨</p>
+
+        <p>Thank you for being a trainer that I always wished for. You were the only trainer with whom I felt like: “Kiran… just be yourself!”</p>
+
+        <p>I will never forget the crazy moments in the class — the fun words, the games, and of course, the Kadale kai parse 🍬 One of my favourite memories! And yes, you’re still my strongest opponent in our Antakshari competition 🎤😄</p>
+
+        <p>If any of my words or actions ever hurt you, I’m truly sorry.</p>
+
+        <p>Just like Galaxy chocolate, you always brought smoothness into even the toughest concepts and sweetness into our learning days. 🍫💛</p>
+
+        <p>Thank you for every lesson, every encouraging word, and every moment you believed in us. You made learning feel enjoyable, light, and full of confidence.</p>
+
+        <p>Your presence, your teaching style, and your kindness will always remain unforgettable. 🌟</p>
+
+        <p>Wherever you go, I know you’ll continue to inspire many more people — just like you inspired me. Because some stars shine forever, no matter how far they travel in the galaxy. 🌌</p>
+
+        <p>Wishing you success, happiness, and all the sweetest things in life.</p>
+
+        <p>I was truly emotional while writing this 😔. I will miss your presence in QSpiders.</p>
+
+        <div class="signature">
+          <div>
+            <div class="by">Thank you Mam — for everything.</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.8)">You will always remain a special part of my journey ❤</div>
+          </div>
+          <div style="text-align:right;font-size:14px;color:rgba(255,255,255,0.9)">— Kiran Kumar</div>
+        </div>
+      </article>
+
+    
+    </section>
+  </main>
+
+  <script>
+    const sky=document.querySelector('.sky');
+    for(let i=0;i<60;i++){
+      const s=document.createElement('div');
+      s.className='star';
+      s.style.left=(Math.random()*100)+'%';
+      s.style.top=(Math.random()*100)+'%';
+      sky.appendChild(s);
+    }
+
+    document.getElementById('toggleImage').addEventListener('click',()=>{
+      const slot=document.getElementById('imageSlot');
+      slot.style.display = slot.style.display === 'none' ? 'flex' : 'none';
+    });
+
+    document.getElementById('celebrate').addEventListener('click',()=>{
+      const e=document.createElement('div');
+      e.textContent='✨';
+      e.style.position='fixed';
+      e.style.left=(20+Math.random()*60)+'%';
+      e.style.top=(20+Math.random()*50)+'%';
+      e.style.fontSize='28px';
+      e.style.transition='1s';
+      document.body.appendChild(e);
+      requestAnimationFrame(()=>{e.style.transform='translateY(-100px)';e.style.opacity=0});
+      setTimeout(()=>e.remove(),1000);
+    });
+  </script>
+</body>
+</html>
